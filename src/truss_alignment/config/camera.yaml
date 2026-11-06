@@ -1,0 +1,20 @@
+image_width: 1920
+image_height: 1080
+camera_name: pci_0000_00_14_0_usb_0_12_1_1_3_video_index0
+camera_matrix:
+  rows: 3
+  cols: 3
+  data: [1457.23402, 0.0, 911.3659, 0.0, 1481.22245, 611.96422, 0.0, 0.0, 1.0]
+distortion_model: plumb_bob
+distortion_coefficients:
+  rows: 1
+  cols: 5
+  data: [0.141438, -0.171045, 0.003288, -0.011719, 0.0]
+rectification_matrix:
+  rows: 3
+  cols: 3
+  data: [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]
+projection_matrix:
+  rows: 3
+  cols: 4
+  data: [1496.26843, 0.0, 888.06718, 0.0, 0.0, 1540.72058, 615.26631, 0.0, 0.0, 0.0, 1.0, 0.0]

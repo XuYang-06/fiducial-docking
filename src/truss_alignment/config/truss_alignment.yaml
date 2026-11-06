@@ -1,0 +1,49 @@
+# 单位：米、秒；xyzrpy 的后三项为弧度。修改后重新启动。
+dictionary: DICT_4X4_50
+marker_size: 0.022                 # 黑色正方形外边长，不含白纸边
+marker_sizes: {}                    # 可按 ID 覆盖尺寸，例如 {2: 0.022, 6: 0.033}
+marker_xyzrpy:                      # 每个码相对于桁架坐标系的 [x,y,z,roll,pitch,yaw]
+  2: null
+  3: null
+  6: null
+  10: null
+front_extent: null                 # 底盘旋转中心到车头最前实体边缘
+body_from_camera_xyzrpy: null       # T_body_camera_optical，相机光学坐标系在底盘中的位姿
+clearance: 0.10                    # 车头实体边缘到桁架最近前表面的间隙
+max_reprojection_error: 2.0         # 像素
+observation_timeout: 0.4           # 超过此图像年龄不生成目标
+translation_agreement: 0.05        # 多码推算桁架位置的最大差异，米
+rotation_agreement_deg: 8.0         # 多码推算桁架朝向的最大差异，度
+status_period: 0.2
+use_sim_time: false                # 回放使用 /clock 时改为 true；需配合外部图像输入
+
+camera:
+  enabled: true                    # 已有相机 ROS 节点时改 false，并修改下方输入话题
+  device: /dev/video0               # 按新设备修改，推荐 /dev/v4l/by-id/... 稳定设备名
+  calibration_file: camera.yaml     # 相对本 YAML 的路径，也可填绝对路径
+  fps: 8.0
+  fourcc: YUYV                     # 相机支持的格式，例如 YUYV 或 MJPG
+
+frames:
+  camera: truss_camera_optical      # X向右，Y向下，Z向前；须与外部图像/CameraInfo一致
+  body: vehicle                    # X向前，Y向左，Z向上
+
+topics:
+  image: /truss/camera/image_raw
+  camera_info: /truss/camera/camera_info
+  detections: /truss/detections
+  marker_poses: /truss/marker_poses
+  debug_image: /truss/debug_image
+  target_pose: /truss_alignment/target_pose
+  status: /truss_alignment/status
+  navigation_status: /hybrid_astar/tracking_status  # 不需导航状态时填空字符串
+
+detector:
+  corner_refinement: true
+  publish_debug_image: true
+  axis_length: 0.03
+  publish_tf: false
+  tf_prefix: truss_marker_
+
+# Fast DDS 全分辨率图像配置。使用其他 DDS 或已有统一配置时填 null。
+dds_profile: fastdds_large_data.xml

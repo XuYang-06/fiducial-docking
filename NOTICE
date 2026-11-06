@@ -1,0 +1,13 @@
+Portable truss alignment preview, prepared 2026-11-06.
+
+The ArUco detector, message definitions and rigid pose conversions reuse
+go2_camera_bridge and aruco_msgs, Copyright 2026 IRL, Apache License 2.0.
+The truss geometry and preview logic reuse wheeled_nav (MIT).
+Original notices are retained in copied source files.
+
+Geometry baseline: Moon-Robot commit 13cc54c6746c78c2de7ed1abbd6fbbf0a0a22eac.
+Detector includes per-ID size and CameraInfo validation from the local
+Integration_latest navigation integration at commit 80fdc09 (2026-11-06).
+
+This source workspace contains no CAD models, maps, recordings, credentials,
+robot control drivers or precompiled platform binaries.
