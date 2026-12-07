@@ -36,4 +36,4 @@ bash scripts/run.sh src/truss_alignment/config/truss_alignment.yaml
 
 完整参数、外部相机接入示例及调试步骤见[模块手册](README_CN.md)。历史验证使用 Linux ARM64、ROS 2 Humble 和合成图像，记录包含缺少几何、内参与图像不匹配、图像中断等场景。[验证记录](VALIDATION.md)
 
-配套仓库提供[机器人系统集成](https://github.com/XuYang-06/field-robotics-stack)与[移动导航](https://github.com/XuYang-06/field-robot-navigation)。组件授权见 [NOTICE](NOTICE)、[Apache 2.0](LICENSE.APACHE-2.0) 和 [MIT](LICENSE.MIT)。
+配套仓库提供[机器人系统集成](https://github.com/XuYang-06/field-robotics-stack-public)与[移动导航](https://github.com/XuYang-06/field-robot-navigation-public)。组件授权见 [NOTICE](NOTICE)、[Apache 2.0](LICENSE.APACHE-2.0) 和 [MIT](LICENSE.MIT)。
